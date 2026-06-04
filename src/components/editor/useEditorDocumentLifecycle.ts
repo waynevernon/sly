@@ -24,6 +24,7 @@ interface DocumentNote {
   id: string;
   title: string;
   content: string;
+  path: string;
   modified: number;
 }
 
@@ -182,6 +183,7 @@ export function useEditorDocumentLifecycle({
       const storedDocument = toStoredDocumentAssetPaths(
         editorInstance.getJSON(),
         notesFolder,
+        currentNote?.path ?? null,
       );
       let markdown = manager.serialize(storedDocument);
       markdown = markdown.replace(/&nbsp;|&#160;/g, " ");
@@ -189,7 +191,7 @@ export function useEditorDocumentLifecycle({
     }
 
     return editorInstance.getText();
-  }, [notesFolder]);
+  }, [currentNote?.path, notesFolder]);
 
   const setDocumentDirty = useCallback(
     (noteId: string | null, isDirty: boolean) => {
@@ -222,12 +224,16 @@ export function useEditorDocumentLifecycle({
       const manager = editorInstance.storage.markdown?.manager;
       if (manager) {
         const parsed = manager.parse(markdown);
-        return toDisplayDocumentAssetPaths(parsed, notesFolder);
+        return toDisplayDocumentAssetPaths(
+          parsed,
+          notesFolder,
+          currentNote?.path ?? null,
+        );
       }
 
       return markdown;
     },
-    [notesFolder],
+    [currentNote?.path, notesFolder],
   );
 
   const saveImmediately = useCallback(

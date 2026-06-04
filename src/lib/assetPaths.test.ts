@@ -29,6 +29,24 @@ describe("assetPaths", () => {
     );
   });
 
+  it("converts markdown-relative image paths from the note directory to display URLs", () => {
+    expect(toDisplayImageSrc("./logo.png", "/vault", "/vault/projects/readme.md")).toBe(
+      "asset://localhost/%2Fvault%2Fprojects%2Flogo.png",
+    );
+    expect(toDisplayImageSrc("images/logo.png", "/vault", "/vault/projects/readme.md")).toBe(
+      "asset://localhost/%2Fvault%2Fprojects%2Fimages%2Flogo.png",
+    );
+    expect(toDisplayImageSrc("../shared/logo.png", "/vault", "/vault/projects/readme.md")).toBe(
+      "asset://localhost/%2Fvault%2Fshared%2Flogo.png",
+    );
+  });
+
+  it("leaves markdown-relative image paths alone when they escape the notes folder", () => {
+    expect(toDisplayImageSrc("../../logo.png", "/vault", "/vault/projects/readme.md")).toBe(
+      "../../logo.png",
+    );
+  });
+
   it("converts asset URLs inside the notes folder back to relative asset paths", () => {
     expect(
       toStoredImageSrc("asset://localhost//vault/assets/image.png", "/vault"),
@@ -42,6 +60,23 @@ describe("assetPaths", () => {
     expect(
       toStoredImageSrc("asset://localhost//other/assets/image.png", "/vault"),
     ).toBe("asset://localhost//other/assets/image.png");
+  });
+
+  it("converts displayed note-relative image URLs back to note-relative paths", () => {
+    expect(
+      toStoredImageSrc(
+        "asset://localhost//vault/projects/logo.png",
+        "/vault",
+        "/vault/projects/readme.md",
+      ),
+    ).toBe("logo.png");
+    expect(
+      toStoredImageSrc(
+        "asset://localhost//vault/shared/logo.png",
+        "/vault",
+        "/vault/projects/readme.md",
+      ),
+    ).toBe("../shared/logo.png");
   });
 
   it("rewrites image nodes for display and storage", () => {
@@ -75,6 +110,45 @@ describe("assetPaths", () => {
       type: "image",
       attrs: {
         src: "assets/photo.png",
+      },
+    });
+  });
+
+  it("rewrites note-relative image nodes for display and storage", () => {
+    const document = {
+      type: "doc",
+      content: [
+        {
+          type: "image",
+          attrs: {
+            src: "./photo.png",
+            alt: "Photo",
+          },
+        },
+      ],
+    };
+
+    const displayDocument = toDisplayDocumentAssetPaths(
+      document,
+      "/vault",
+      "/vault/projects/readme.md",
+    );
+    expect(displayDocument.content?.[0]).toMatchObject({
+      type: "image",
+      attrs: {
+        src: "asset://localhost/%2Fvault%2Fprojects%2Fphoto.png",
+      },
+    });
+
+    const storedDocument = toStoredDocumentAssetPaths(
+      displayDocument,
+      "/vault",
+      "/vault/projects/readme.md",
+    );
+    expect(storedDocument.content?.[0]).toMatchObject({
+      type: "image",
+      attrs: {
+        src: "photo.png",
       },
     });
   });

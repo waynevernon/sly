@@ -64,6 +64,7 @@ describe("useEditorDocumentLifecycle", () => {
           id: "Untitled",
           title: "Untitled",
           content: "# Untitled\n",
+          path: "/vault/Untitled.md",
           modified: 1,
         },
         currentNoteIdRef,
@@ -137,6 +138,7 @@ describe("useEditorDocumentLifecycle", () => {
           id: string;
           title: string;
           content: string;
+          path: string;
           modified: number;
         };
       }) =>
@@ -161,6 +163,7 @@ describe("useEditorDocumentLifecycle", () => {
             id: "Untitled",
             title: "Untitled",
             content: "# Untitled\n\n",
+            path: "/vault/Untitled.md",
             modified: 1,
           },
         },
@@ -181,6 +184,7 @@ describe("useEditorDocumentLifecycle", () => {
         id: "Renamed",
         title: "Renamed",
         content: "# Renamed\n\n",
+        path: "/vault/Renamed.md",
         modified: 2,
       },
     });
@@ -226,6 +230,7 @@ describe("useEditorDocumentLifecycle", () => {
           id: string;
           title: string;
           content: string;
+          path: string;
           modified: number;
         };
       }) =>
@@ -248,6 +253,7 @@ describe("useEditorDocumentLifecycle", () => {
             id: "Untitled",
             title: "Untitled",
             content: "# Untitled\n",
+            path: "/vault/Untitled.md",
             modified: 1,
           },
         },
@@ -268,6 +274,7 @@ describe("useEditorDocumentLifecycle", () => {
         id: "Renamed",
         title: "Renamed",
         content: "# Renamed\nBody",
+        path: "/vault/Renamed.md",
         modified: 2,
       },
     });
@@ -333,6 +340,7 @@ describe("useEditorDocumentLifecycle", () => {
           id: "Daily/2026-05-04",
           title: "May 4, 2026",
           content: "# May 4, 2026\n\n",
+          path: "/vault/Daily/2026-05-04.md",
           modified: 1,
         },
         currentNoteIdRef: { current: "Daily/2026-05-04" },
@@ -364,6 +372,7 @@ describe("useEditorDocumentLifecycle", () => {
           id: "alpha",
           title: "Alpha",
           content: "# Alpha\n",
+          path: "/vault/alpha.md",
           modified: 1,
         },
         currentNoteIdRef: { current: "alpha" },
