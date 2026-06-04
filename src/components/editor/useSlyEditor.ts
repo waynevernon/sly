@@ -32,6 +32,7 @@ import { Wikilink } from "./Wikilink";
 import { WikilinkSuggestion } from "./WikilinkSuggestion";
 import { normalizeUrl } from "./linkUtils";
 import { SlyBlockMath } from "./MathExtensions";
+import { ORIGINAL_IMAGE_SRC_ATTR } from "../../lib/assetPaths";
 
 export const searchHighlightPluginKey = new PluginKey("searchHighlight");
 
@@ -176,7 +177,25 @@ export function useSlyEditor({
           ];
         },
       }),
-      Image.configure({
+      Image.extend({
+        addAttributes() {
+          return {
+            ...this.parent?.(),
+            [ORIGINAL_IMAGE_SRC_ATTR]: {
+              default: null,
+              parseHTML: (element) => element.getAttribute("data-sly-original-src"),
+              renderHTML: (attributes) => {
+                const originalSrc = attributes[ORIGINAL_IMAGE_SRC_ATTR];
+                if (typeof originalSrc !== "string" || !originalSrc) {
+                  return {};
+                }
+
+                return { "data-sly-original-src": originalSrc };
+              },
+            },
+          };
+        },
+      }).configure({
         inline: false,
         allowBase64: false,
       }),
