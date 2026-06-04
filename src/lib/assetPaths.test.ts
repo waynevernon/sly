@@ -6,6 +6,7 @@ vi.mock("@tauri-apps/api/core", () => ({
 
 import {
   isStoredAssetPath,
+  ORIGINAL_IMAGE_SRC_ATTR,
   toDisplayDocumentAssetPaths,
   toDisplayImageSrc,
   toStoredDocumentAssetPaths,
@@ -137,6 +138,7 @@ describe("assetPaths", () => {
       type: "image",
       attrs: {
         src: "asset://localhost/%2Fvault%2Fprojects%2Fphoto.png",
+        [ORIGINAL_IMAGE_SRC_ATTR]: "./photo.png",
       },
     });
 
@@ -148,8 +150,9 @@ describe("assetPaths", () => {
     expect(storedDocument.content?.[0]).toMatchObject({
       type: "image",
       attrs: {
-        src: "photo.png",
+        src: "./photo.png",
       },
     });
+    expect(storedDocument.content?.[0].attrs).not.toHaveProperty(ORIGINAL_IMAGE_SRC_ATTR);
   });
 });

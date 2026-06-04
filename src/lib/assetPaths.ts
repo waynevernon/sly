@@ -2,6 +2,7 @@ import type { JSONContent } from "@tiptap/core";
 import { convertFileSrc } from "@tauri-apps/api/core";
 
 const ASSETS_PREFIX = "assets/";
+export const ORIGINAL_IMAGE_SRC_ATTR = "slyOriginalSrc";
 
 function toPosixPath(path: string): string {
   return path.replace(/\\/g, "/");
@@ -245,21 +246,87 @@ export function toStoredImageSrc(
   return noteRelativePath ?? src;
 }
 
-function mapImageNodeSources(
+function toDisplayImageAttrs(
+  attrs: Record<string, unknown>,
+  notesFolder: string,
+  notePath?: string | null,
+): Record<string, unknown> {
+  const src = attrs.src;
+  if (typeof src !== "string") {
+    return attrs;
+  }
+
+  const displaySrc = toDisplayImageSrc(src, notesFolder, notePath);
+  if (displaySrc === src) {
+    return attrs;
+  }
+
+  const nextAttrs: Record<string, unknown> = {
+    ...attrs,
+    src: displaySrc,
+  };
+
+  if (notePath && isRelativeMarkdownImagePath(src)) {
+    nextAttrs[ORIGINAL_IMAGE_SRC_ATTR] = src;
+  }
+
+  return nextAttrs;
+}
+
+function toStoredImageAttrs(
+  attrs: Record<string, unknown>,
+  notesFolder: string,
+  notePath?: string | null,
+): Record<string, unknown> {
+  const { [ORIGINAL_IMAGE_SRC_ATTR]: originalSrc, ...storedAttrs } = attrs;
+  const src = attrs.src;
+  if (typeof src !== "string") {
+    return storedAttrs;
+  }
+
+  if (
+    typeof originalSrc === "string" &&
+    notePath &&
+    isRelativeMarkdownImagePath(originalSrc)
+  ) {
+    const originalAbsolutePath = resolveNoteRelativePath(
+      originalSrc,
+      notesFolder,
+      notePath,
+    );
+    const currentAbsolutePath = extractAbsolutePathFromAssetUrl(src);
+
+    if (
+      originalAbsolutePath &&
+      currentAbsolutePath &&
+      normalizePosixAbsolutePath(originalAbsolutePath) ===
+        normalizePosixAbsolutePath(currentAbsolutePath)
+    ) {
+      return {
+        ...storedAttrs,
+        src: originalSrc,
+      };
+    }
+  }
+
+  return {
+    ...storedAttrs,
+    src: toStoredImageSrc(src, notesFolder, notePath),
+  };
+}
+
+function mapImageNodeAttrs(
   node: JSONContent,
-  transform: (src: string) => string,
+  transform: (attrs: Record<string, unknown>) => Record<string, unknown>,
 ): JSONContent {
   const nextNode: JSONContent = { ...node };
 
-  if (node.type === "image" && typeof node.attrs?.src === "string") {
-    nextNode.attrs = {
-      ...node.attrs,
-      src: transform(node.attrs.src),
-    };
+  if (node.type === "image" && node.attrs) {
+    nextNode.attrs = transform(node.attrs);
   }
 
   if (node.content) {
-    nextNode.content = node.content.map((child) => mapImageNodeSources(child, transform));
+    nextNode.content = node.content.map((child) => mapImageNodeAttrs(child, transform));
   }
 
   return nextNode;
@@ -274,8 +341,8 @@ export function toDisplayDocumentAssetPaths(
     return document;
   }
 
-  return mapImageNodeSources(document, (src) =>
-    toDisplayImageSrc(src, notesFolder, notePath),
+  return mapImageNodeAttrs(document, (attrs) =>
+    toDisplayImageAttrs(attrs, notesFolder, notePath),
   );
 }
 
@@ -288,7 +355,7 @@ export function toStoredDocumentAssetPaths(
     return document;
   }
 
-  return mapImageNodeSources(document, (src) =>
-    toStoredImageSrc(src, notesFolder, notePath),
+  return mapImageNodeAttrs(document, (attrs) =>
+    toStoredImageAttrs(attrs, notesFolder, notePath),
   );
 }
