@@ -432,30 +432,33 @@ export function WorkspaceNavigation({
           )}
           style={foldersVisible ? { width: liveWidths.folders } : undefined}
         >
-          <div
-            className={cn(
-              "relative h-full overflow-visible",
-              !isResizing && "transition-[opacity,transform] duration-[var(--ui-motion-duration-layout)] ease-[var(--ui-motion-ease-standard)]",
-              foldersVisible
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-3",
-            )}
-          >
-            <div className="h-full" hidden={isTasksModeActive}>
-              <FoldersPane
-                onOpenSettings={onOpenSettings}
-                pendingFolderPath={pendingFolderPath}
-                pendingFolderPathChange={pendingFolderPathChange}
-                onShowNotes={onShowNotes}
-                onShowTasks={onShowTasks}
-              />
-            </div>
-            <div className="h-full" hidden={!isTasksModeActive}>
-              <TaskNavigationPane
-                onOpenSettings={onOpenSettings}
-                onShowNotes={onShowNotes}
-                onShowTasks={onShowTasks}
-              />
+          <div className="h-full overflow-hidden">
+            <div
+              className={cn(
+                "relative h-full overflow-visible",
+                !isResizing && "transition-[opacity,transform] duration-[var(--ui-motion-duration-layout)] ease-[var(--ui-motion-ease-standard)]",
+                foldersVisible
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 -translate-x-3",
+              )}
+              style={{ width: liveWidths.folders }}
+            >
+              <div className="h-full" hidden={isTasksModeActive}>
+                <FoldersPane
+                  onOpenSettings={onOpenSettings}
+                  pendingFolderPath={pendingFolderPath}
+                  pendingFolderPathChange={pendingFolderPathChange}
+                  onShowNotes={onShowNotes}
+                  onShowTasks={onShowTasks}
+                />
+              </div>
+              <div className="h-full" hidden={!isTasksModeActive}>
+                <TaskNavigationPane
+                  onOpenSettings={onOpenSettings}
+                  onShowNotes={onShowNotes}
+                  onShowTasks={onShowTasks}
+                />
+              </div>
             </div>
           </div>
           {foldersVisible && notesVisible && (
@@ -475,16 +478,19 @@ export function WorkspaceNavigation({
           )}
           style={notesVisible ? { width: liveWidths.notes } : undefined}
         >
-          <div
-            className={cn(
-              "h-full overflow-visible",
-              !isResizing && "transition-[opacity,transform] duration-[var(--ui-motion-duration-layout)] ease-[var(--ui-motion-ease-standard)]",
-              notesVisible
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-3",
-            )}
-          >
-            {isTasksModeActive ? <TaskListPane /> : <NotesPane />}
+          <div className="h-full overflow-hidden">
+            <div
+              className={cn(
+                "h-full overflow-visible",
+                !isResizing && "transition-[opacity,transform] duration-[var(--ui-motion-duration-layout)] ease-[var(--ui-motion-ease-standard)]",
+                notesVisible
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 -translate-x-3",
+              )}
+              style={{ width: liveWidths.notes }}
+            >
+              {isTasksModeActive ? <TaskListPane /> : <NotesPane />}
+            </div>
           </div>
           {notesVisible && (
             <PaneResizeHandle
