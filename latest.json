@@ -1,0 +1,23 @@
+{
+  "version": "1.7.2",
+  "notes": "Images and attachments now resolve more reliably when notes are reopened or saved, with a small fix for the left pane controls shifting during layout changes.",
+  "pub_date": "2026-06-04T16:00:40.539Z",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdGxjSm1qUDd5VkZIZVpTNERWZzFNZ1ZGb1gyY1hTK0ZlSDJ4Q1ZSMkdyNkVzbkkvNlNzd2hGdDdIVElBU2o1R0lhcVY4ZGVLc0REeVoyWmJZbllvMGQyTW5uWlFaZHdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzgwNTg4ODMyCWZpbGU6U2x5LmFwcC50YXIuZ3oKMHY3ekNyYXl0MVN6dDJwT3F3UzJXbGtXUnFsdXVlemw3Ym1qTlc5NEZNTWhrbFloZUNDUmFrSVdWdW9xRThCUzFCa1NiU0N3ek0yNFhuemFIUk16Qmc9PQo=",
+      "url": "https://github.com/waynevernon/sly/releases/download/v1.7.2/Sly_universal.app.tar.gz"
+    },
+    "darwin-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdGxjSm1qUDd5VkZIZVpTNERWZzFNZ1ZGb1gyY1hTK0ZlSDJ4Q1ZSMkdyNkVzbkkvNlNzd2hGdDdIVElBU2o1R0lhcVY4ZGVLc0REeVoyWmJZbllvMGQyTW5uWlFaZHdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzgwNTg4ODMyCWZpbGU6U2x5LmFwcC50YXIuZ3oKMHY3ekNyYXl0MVN6dDJwT3F3UzJXbGtXUnFsdXVlemw3Ym1qTlc5NEZNTWhrbFloZUNDUmFrSVdWdW9xRThCUzFCa1NiU0N3ek0yNFhuemFIUk16Qmc9PQo=",
+      "url": "https://github.com/waynevernon/sly/releases/download/v1.7.2/Sly_universal.app.tar.gz"
+    },
+    "darwin-aarch64-app": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdGxjSm1qUDd5VkZIZVpTNERWZzFNZ1ZGb1gyY1hTK0ZlSDJ4Q1ZSMkdyNkVzbkkvNlNzd2hGdDdIVElBU2o1R0lhcVY4ZGVLc0REeVoyWmJZbllvMGQyTW5uWlFaZHdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzgwNTg4ODMyCWZpbGU6U2x5LmFwcC50YXIuZ3oKMHY3ekNyYXl0MVN6dDJwT3F3UzJXbGtXUnFsdXVlemw3Ym1qTlc5NEZNTWhrbFloZUNDUmFrSVdWdW9xRThCUzFCa1NiU0N3ek0yNFhuemFIUk16Qmc9PQo=",
+      "url": "https://github.com/waynevernon/sly/releases/download/v1.7.2/Sly_universal.app.tar.gz"
+    },
+    "darwin-x86_64-app": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdGxjSm1qUDd5VkZIZVpTNERWZzFNZ1ZGb1gyY1hTK0ZlSDJ4Q1ZSMkdyNkVzbkkvNlNzd2hGdDdIVElBU2o1R0lhcVY4ZGVLc0REeVoyWmJZbllvMGQyTW5uWlFaZHdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzgwNTg4ODMyCWZpbGU6U2x5LmFwcC50YXIuZ3oKMHY3ekNyYXl0MVN6dDJwT3F3UzJXbGtXUnFsdXVlemw3Ym1qTlc5NEZNTWhrbFloZUNDUmFrSVdWdW9xRThCUzFCa1NiU0N3ek0yNFhuemFIUk16Qmc9PQo=",
+      "url": "https://github.com/waynevernon/sly/releases/download/v1.7.2/Sly_universal.app.tar.gz"
+    }
+  }
+}
