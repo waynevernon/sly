@@ -1,0 +1,23 @@
+{
+  "version": "1.7.3",
+  "notes": "Sly now runs on updated versions of its editor and app libraries, including a fix for a math rendering security issue. Nothing about how you use it should change.",
+  "pub_date": "2026-12-12T00:42:40.660Z",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdGxjSm1qUDd5VlBlTVdQbENGSnJaOU80UzE5UE9KQnZ0QUdLNnFWZGxwMzl1cTZ2MGs4KzlMMFZJa1ZWaG9jclZQQTVYeWRqS0lIc1Bab1oyMVlvZzNLanpYbVVaTGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDM2MTUzCWZpbGU6U2x5LmFwcC50YXIuZ3oJdmVyc2lvbjoxLjcuMwo4UjkxMXlLbjFMQ25GK3FlMGtSMGdzVmYwdS9wQnMzOUF4T3NMRXFkWFJTVFhEUUdRYW5aUlhKcTZwMVZEZGZ4c2o4WEg1b2RITE80UWpydHJjbkpEQT09Cg==",
+      "url": "https://github.com/waynevernon/sly/releases/download/v1.7.3/Sly_universal.app.tar.gz"
+    },
+    "darwin-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdGxjSm1qUDd5VlBlTVdQbENGSnJaOU80UzE5UE9KQnZ0QUdLNnFWZGxwMzl1cTZ2MGs4KzlMMFZJa1ZWaG9jclZQQTVYeWRqS0lIc1Bab1oyMVlvZzNLanpYbVVaTGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDM2MTUzCWZpbGU6U2x5LmFwcC50YXIuZ3oJdmVyc2lvbjoxLjcuMwo4UjkxMXlLbjFMQ25GK3FlMGtSMGdzVmYwdS9wQnMzOUF4T3NMRXFkWFJTVFhEUUdRYW5aUlhKcTZwMVZEZGZ4c2o4WEg1b2RITE80UWpydHJjbkpEQT09Cg==",
+      "url": "https://github.com/waynevernon/sly/releases/download/v1.7.3/Sly_universal.app.tar.gz"
+    },
+    "darwin-aarch64-app": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdGxjSm1qUDd5VlBlTVdQbENGSnJaOU80UzE5UE9KQnZ0QUdLNnFWZGxwMzl1cTZ2MGs4KzlMMFZJa1ZWaG9jclZQQTVYeWRqS0lIc1Bab1oyMVlvZzNLanpYbVVaTGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDM2MTUzCWZpbGU6U2x5LmFwcC50YXIuZ3oJdmVyc2lvbjoxLjcuMwo4UjkxMXlLbjFMQ25GK3FlMGtSMGdzVmYwdS9wQnMzOUF4T3NMRXFkWFJTVFhEUUdRYW5aUlhKcTZwMVZEZGZ4c2o4WEg1b2RITE80UWpydHJjbkpEQT09Cg==",
+      "url": "https://github.com/waynevernon/sly/releases/download/v1.7.3/Sly_universal.app.tar.gz"
+    },
+    "darwin-x86_64-app": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdGxjSm1qUDd5VlBlTVdQbENGSnJaOU80UzE5UE9KQnZ0QUdLNnFWZGxwMzl1cTZ2MGs4KzlMMFZJa1ZWaG9jclZQQTVYeWRqS0lIc1Bab1oyMVlvZzNLanpYbVVaTGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDM2MTUzCWZpbGU6U2x5LmFwcC50YXIuZ3oJdmVyc2lvbjoxLjcuMwo4UjkxMXlLbjFMQ25GK3FlMGtSMGdzVmYwdS9wQnMzOUF4T3NMRXFkWFJTVFhEUUdRYW5aUlhKcTZwMVZEZGZ4c2o4WEg1b2RITE80UWpydHJjbkpEQT09Cg==",
+      "url": "https://github.com/waynevernon/sly/releases/download/v1.7.3/Sly_universal.app.tar.gz"
+    }
+  }
+}
