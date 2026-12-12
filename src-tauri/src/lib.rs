@@ -5942,10 +5942,8 @@ pub fn run() {
             tauri::RunEvent::Reopen {
                 has_visible_windows,
                 ..
-            } => {
-                if !has_visible_windows {
-                    focus_main_window(_app_handle);
-                }
+            } if !has_visible_windows => {
+                focus_main_window(_app_handle);
             }
 
             _ => {}
