@@ -59,7 +59,7 @@
     "dompurify": "^3.5.1",
     "emojilib": "^4.0.3",
     "highlight.js": "^11.12.0",
-    "katex": "^0.16.47",
+    "katex": "^0.18.2",
     "lowlight": "^3.3.0",
     "lucide-react": "^1.87.0",
     "node-emoji": "^2.2.0",
@@ -90,5 +90,8 @@
     "typescript-eslint": "^8.74.0",
     "vite": "^8.4.1",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "postcss-selector-parser": "^6.1.5"
   }
 }

@@ -557,6 +557,7 @@ describe("FolderTreeView", () => {
     await user.click(screen.getByRole("menuitem", { name: /Rename/i }));
 
     const input = screen.getByDisplayValue("docs");
+    await waitFor(() => expect(input).toHaveFocus());
     await user.clear(input);
     fireEvent.change(input, { target: { value: "archive" } });
     fireEvent.keyDown(input, { key: "Enter" });
@@ -607,6 +608,7 @@ describe("FolderTreeView", () => {
     await user.click(screen.getByRole("menuitem", { name: /Rename/i }));
 
     const input = screen.getByDisplayValue("docs");
+    await waitFor(() => expect(input).toHaveFocus());
     await user.clear(input);
     fireEvent.change(input, { target: { value: "archive" } });
     fireEvent.keyDown(input, { key: "Enter" });
